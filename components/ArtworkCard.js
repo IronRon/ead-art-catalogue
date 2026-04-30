@@ -126,7 +126,7 @@ export default function ArtworkCard({ artwork, onEdit, onDelete }) {
                                     Delete artwork
                                 </h3>
                                 <p className="mt-2 text-sm text-gray-700">
-                                    Are you sure you want to delete "{artwork.title}"? This
+                                    Are you sure you want to delete &quot;{artwork.title}&quot;? This
                                     action cannot be undone.
                                 </p>
 

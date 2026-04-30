@@ -40,11 +40,19 @@ export async function GET(request) {
     // $or means: match if title matches OR artists match OR medium matches.
     // $regex with $options: "i" means case-insensitive substring match.
     if (search) {
-      filter.$or = [
+      const searchOr = [
         { title: { $regex: search, $options: "i" } },
         { artists: { $regex: search, $options: "i" } },
         { medium: { $regex: search, $options: "i" } },
       ];
+
+      // Also support searching by numeric objectID.
+      const parsedId = Number(search);
+      if (!isNaN(parsedId)) {
+        searchOr.push({ objectID: parsedId });
+      }
+
+      filter.$or = searchOr;
     }
 
     // Add exact field filters if provided.

@@ -15,6 +15,11 @@ export default function ArtworkCatalogue() {
     const [maxPrice, setMaxPrice] = useState("");
     const [sortBy, setSortBy] = useState("objectID");
     const [sortDir, setSortDir] = useState("asc");
+    const [filterOptions, setFilterOptions] = useState({
+        departments: [],
+        classifications: [],
+        artists: [],
+    });
     const [page, setPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
     const [loading, setLoading] = useState(true);
@@ -69,8 +74,36 @@ export default function ArtworkCatalogue() {
     }
 
     useEffect(() => {
-        loadArtworks();
+        const timer = setTimeout(() => {
+            loadArtworks();
+        }, 0);
+
+        return () => clearTimeout(timer);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [page]);
+
+    useEffect(() => {
+        async function loadFilterOptions() {
+            try {
+                const response = await fetch("/api/artworks/filters");
+                if (!response.ok) {
+                    throw new Error("Failed to load filter options");
+                }
+
+                const data = await response.json();
+                setFilterOptions({
+                    departments: data.departments || [],
+                    classifications: data.classifications || [],
+                    artists: data.artists || [],
+                });
+            } catch {
+                // Keep the UI usable with empty options if metadata call fails.
+                setFilterOptions({ departments: [], classifications: [], artists: [] });
+            }
+        }
+
+        loadFilterOptions();
+    }, []);
 
     function handleSearchSubmit(e) {
         e.preventDefault();
@@ -179,8 +212,9 @@ export default function ArtworkCatalogue() {
                         setSortBy={setSortBy}
                         sortDir={sortDir}
                         setSortDir={setSortDir}
-                        departments={Array.from(new Set(artworks.map(a => a.department).filter(Boolean)))}
-                        classifications={Array.from(new Set(artworks.map(a => a.classification).filter(Boolean)))}
+                        departments={filterOptions.departments}
+                        classifications={filterOptions.classifications}
+                        artists={filterOptions.artists}
                     />
 
                 <div className="mt-4 flex items-center justify-between gap-4">

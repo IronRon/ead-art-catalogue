@@ -18,6 +18,7 @@ export default function SearchBar({
     setSortDir,
     departments = [],
     classifications = [],
+    artists = [],
 }) {
     return (
         <form onSubmit={onSubmit} className="mt-6 space-y-3">
@@ -26,7 +27,7 @@ export default function SearchBar({
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search by title, artist, or medium..."
+                    placeholder="Search by title, artist, medium, or ID..."
                     className="flex-1 rounded border border-gray-300 px-4 py-2 text-gray-900 shadow-sm focus:border-gray-900 focus:outline-none"
                 />
 
@@ -61,13 +62,16 @@ export default function SearchBar({
                     ))}
                 </select>
 
-                <input
-                    type="text"
+                <select
                     value={artist}
                     onChange={(e) => setArtist(e.target.value)}
-                    placeholder="Artist name"
                     className="rounded border border-gray-300 px-3 py-2 text-gray-900"
-                />
+                >
+                    <option value="">All Artists</option>
+                    {artists.map((a) => (
+                        <option key={a} value={a}>{a}</option>
+                    ))}
+                </select>
 
                 <input
                     type="number"
