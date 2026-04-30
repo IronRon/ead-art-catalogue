@@ -134,7 +134,8 @@ Purchase endpoints:
 ## Notes
 
 - Artwork records are seeded from [data/Artworks.json](data/Artworks.json).
-- The app uses `objectID` as the primary identifier across the frontend and backend.
+- Artwork records use two identifiers: `objectID` (the MoMA collection ID, a number) for API endpoints like GET/PUT/DELETE `/api/artworks/:id`, and `_id` (MongoDB ObjectId) used internally. The `artworkId` parameter for purchases uses the MongoDB `_id`.
+- The app uses pagination with a default page size of 12 items. Users can adjust it via the page size control (5-50 range).
 - Images are rendered directly from artwork URLs, so loading speed depends on the remote source.
 
 ### Quick curl examples (useful for testing locally)

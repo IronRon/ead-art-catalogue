@@ -113,7 +113,7 @@ export default function AboutPage() {
                             <text x="50" y="280" fontSize="12" fill="#b6c2c9">1. User searches, filters, sorts artwork data</text>
                             <text x="50" y="300" fontSize="12" fill="#b6c2c9">2. React sends HTTP GET to /api/artworks with query params</text>
                             <text x="50" y="320" fontSize="12" fill="#b6c2c9">3. API validates filters, queries MongoDB with indexes</text>
-                            <text x="50" y="340" fontSize="12" fill="#b6c2c9">4. MongoDB returns paginated results (default: 20 per page)</text>
+                            <text x="50" y="340" fontSize="12" fill="#b6c2c9">4. MongoDB returns paginated results (default: 12 per page)</text>
                             <text x="50" y="360" fontSize="12" fill="#b6c2c9">5. UI renders artwork cards with images from external CDN links</text>
 
                             {/* Arrow marker definition */}

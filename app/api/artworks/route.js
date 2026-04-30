@@ -25,8 +25,8 @@ export async function GET(request) {
 
     // Get pagination parameters (convert to numbers, use sensible defaults).
     const page = Number(searchParams.get("page")) || 1;
-    const limit = Number(searchParams.get("limit")) || 20;  // default: 20 items per page
-    const skip = (page - 1) * limit;  // e.g. page 2 with limit 20 skips first 20 docs
+    const limit = Number(searchParams.get("limit")) || 12;  // default: 12 items per page
+    const skip = (page - 1) * limit;  // e.g. page 2 with limit 12 skips first 12 docs
 
     // Sorting
     const sortBy = searchParams.get("sortBy") || "objectID";
@@ -111,7 +111,7 @@ export async function GET(request) {
       artworks,
       total,
       page,
-      totalPages: Math.ceil(total / limit),  // e.g. 100 total docs, 20 per page = 5 pages
+      totalPages: Math.ceil(total / limit),  // e.g. 100 total docs, 12 per page = 9 pages
     });
   } catch (error) {
     // If any error occurs, return a 500 error response.
