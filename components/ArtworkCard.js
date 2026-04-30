@@ -46,41 +46,45 @@ export default function ArtworkCard({ artwork, onEdit, onDelete }) {
     }
 
     return (
-        <article className="overflow-hidden rounded-xl bg-white shadow">
-            <div className="h-56 bg-gray-200">
+        <article
+            className="dark-surface group overflow-hidden rounded-3xl transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_55px_-28px_rgba(0,0,0,0.8)] stagger-card"
+            style={{ animationDelay: artwork._delay || "0ms" }}
+        >
+            <div className="relative h-56 bg-[#111820]">
                 {artwork.imageURL ? (
                     <img
                         src={artwork.imageURL}
                         alt={artwork.title}
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
                 ) : (
-                    <div className="flex h-full items-center justify-center text-gray-500">
+                    <div className="flex h-full items-center justify-center text-sm text-[#9aa7b1]">
                         No image available
                     </div>
                 )}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#070a0d]/75 to-transparent" />
             </div>
 
-            <div className="p-4">
-                <h2 className="line-clamp-2 text-lg font-semibold text-gray-900">
+            <div className="p-5">
+                <h2 className="line-clamp-2 text-xl font-semibold text-[#edf3f7]">
                     {artwork.title}
                 </h2>
 
-                <p className="mt-1 text-sm text-gray-600">{artistText}</p>
+                <p className="mt-1 text-sm text-[#9aa7b1]">{artistText}</p>
 
-                <div className="mt-4 space-y-1 text-sm text-gray-700">
+                <div className="mt-4 space-y-1 text-sm text-[#c8d2d8]">
                     <p>
-                        <span className="font-medium">Date:</span>{" "}
+                        <span className="font-semibold text-[#edf3f7]">Date:</span>{" "}
                         {artwork.date || "Unknown"}
                     </p>
 
                     <p>
-                        <span className="font-medium">Department:</span>{" "}
+                        <span className="font-semibold text-[#edf3f7]">Department:</span>{" "}
                         {artwork.department || "N/A"}
                     </p>
 
                     <p>
-                        <span className="font-medium">Classification:</span>{" "}
+                        <span className="font-semibold text-[#edf3f7]">Classification:</span>{" "}
                         {artwork.classification || "N/A"}
                     </p>
                 </div>
@@ -90,7 +94,7 @@ export default function ArtworkCard({ artwork, onEdit, onDelete }) {
                         href={artwork.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="mt-4 inline-block text-sm font-medium text-blue-700 hover:underline"
+                        className="mt-4 inline-block text-sm font-semibold text-[#f0a37d] transition hover:text-[#ffb894]"
                     >
                         View original MoMA record
                     </a>
@@ -100,13 +104,13 @@ export default function ArtworkCard({ artwork, onEdit, onDelete }) {
                     <div className="mt-4 flex gap-2">
                         <button
                             onClick={() => onEdit(artwork)}
-                            className="rounded bg-blue-600 px-3 py-1 text-sm text-white"
+                            className="rounded-xl bg-[#d76e49] px-3 py-1.5 text-sm font-medium text-white transition hover:bg-[#c45f3b]"
                         >
                             Edit
                         </button>
                         <button
                             onClick={startConfirm}
-                            className="rounded bg-red-600 px-3 py-1 text-sm font-medium text-white hover:bg-red-500"
+                            className="rounded-xl bg-[#8c3631] px-3 py-1.5 text-sm font-medium text-white transition hover:bg-[#742824]"
                         >
                             Delete
                         </button>
@@ -114,18 +118,18 @@ export default function ArtworkCard({ artwork, onEdit, onDelete }) {
 
                     {/* Modal confirmation overlay */}
                     {confirming && (
-                        <div className="fixed inset-0 z-50 flex items-center justify-center">
-                            <div className="absolute inset-0 bg-black/50" onClick={cancelConfirm} />
+                        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+                            <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={cancelConfirm} />
 
                             <div
                                 role="dialog"
                                 aria-modal="true"
-                                className="relative mx-4 w-full max-w-sm rounded bg-white p-6 shadow-lg"
+                                className="relative w-full max-w-sm rounded-2xl border border-[#2a3945] bg-[#0c1217] p-6 shadow-2xl"
                             >
-                                <h3 className="text-lg font-semibold text-gray-900">
+                                <h3 className="text-xl font-semibold text-[#edf3f7]">
                                     Delete artwork
                                 </h3>
-                                <p className="mt-2 text-sm text-gray-700">
+                                <p className="mt-2 text-sm text-[#b3c0c8]">
                                     Are you sure you want to delete &quot;{artwork.title}&quot;? This
                                     action cannot be undone.
                                 </p>
@@ -134,7 +138,7 @@ export default function ArtworkCard({ artwork, onEdit, onDelete }) {
                                     <button
                                         onClick={cancelConfirm}
                                         disabled={deleting}
-                                        className="rounded bg-gray-200 px-3 py-1 text-sm"
+                                        className="rounded-xl border border-[#2a3945] bg-[#10171d] px-3 py-1.5 text-sm text-[#dbe5ea]"
                                     >
                                         Cancel
                                     </button>
@@ -142,14 +146,14 @@ export default function ArtworkCard({ artwork, onEdit, onDelete }) {
                                     <button
                                         onClick={confirmDelete}
                                         disabled={deleting}
-                                        className="rounded bg-red-600 px-3 py-1 text-sm font-medium text-white hover:bg-red-500 disabled:opacity-60"
+                                        className="rounded-xl bg-[#8c3631] px-3 py-1.5 text-sm font-medium text-white transition hover:bg-[#742824] disabled:opacity-60"
                                     >
                                         {deleting ? "Deleting..." : "Delete"}
                                     </button>
                                 </div>
 
                                 {error && (
-                                    <p className="mt-3 text-sm text-red-600">{error}</p>
+                                    <p className="mt-3 text-sm text-[#f29a8f]">{error}</p>
                                 )}
                             </div>
                         </div>

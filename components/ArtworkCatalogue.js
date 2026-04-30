@@ -208,15 +208,21 @@ export default function ArtworkCatalogue() {
     }
 
     return (
-        <section className="min-h-screen bg-gray-100 px-6 py-8">
-            <div className="mx-auto max-w-7xl">
-                <header className="mb-8">
-                    <h1 className="text-4xl font-bold text-gray-900">
+        <section className="relative min-h-screen px-4 py-8 sm:px-6">
+            <div className="pointer-events-none absolute left-0 top-0 h-72 w-72 rounded-full bg-[#cf6b46]/15 blur-3xl" />
+            <div className="pointer-events-none absolute bottom-0 right-0 h-80 w-80 rounded-full bg-[#12303b]/15 blur-3xl" />
+
+            <div className="relative mx-auto max-w-7xl fade-rise">
+                <header className="glass-panel mb-8 rounded-3xl p-6 sm:p-8">
+                    <p className="inline-flex rounded-full border border-[#4f2f21] bg-[#22140f] px-3 py-1 text-xs font-semibold tracking-wide text-[#ffb894]">
+                        CURATED COLLECTION
+                    </p>
+                    <h1 className="mt-4 text-4xl font-semibold text-[#edf3f7] sm:text-5xl">
                         MoMA Art Catalogue
                     </h1>
-                    <p className="mt-2 text-gray-600">
-                        Browse artwork records stored in MongoDB and served through a
-                        Next.js REST API.
+                    <p className="mt-3 max-w-3xl text-[#b6c2c9]">
+                        Explore, filter, and manage artwork records in a gallery-inspired
+                        interface designed for fast discovery and smooth editing.
                     </p>
                 </header>
 
@@ -243,20 +249,20 @@ export default function ArtworkCatalogue() {
                         artists={filterOptions.artists}
                     />
 
-                <div className="mt-4 flex items-center justify-between gap-4">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
                     <div className="flex items-center gap-2">
                         {(search || department || classification || artist || minPrice || maxPrice) && (
                             <div className="flex flex-wrap items-center gap-2">
-                                {search && <span className="rounded bg-gray-200 px-2 py-1 text-sm">Search: {search}</span>}
-                                {department && <span className="rounded bg-gray-200 px-2 py-1 text-sm">Department: {department}</span>}
-                                {classification && <span className="rounded bg-gray-200 px-2 py-1 text-sm">Classification: {classification}</span>}
-                                {artist && <span className="rounded bg-gray-200 px-2 py-1 text-sm">Artist: {artist}</span>}
+                                {search && <span className="rounded-full border border-[#24313a] bg-[#0d1217] px-3 py-1 text-sm text-[#c8d2d8]">Search: {search}</span>}
+                                {department && <span className="rounded-full border border-[#24313a] bg-[#0d1217] px-3 py-1 text-sm text-[#c8d2d8]">Department: {department}</span>}
+                                {classification && <span className="rounded-full border border-[#24313a] bg-[#0d1217] px-3 py-1 text-sm text-[#c8d2d8]">Classification: {classification}</span>}
+                                {artist && <span className="rounded-full border border-[#24313a] bg-[#0d1217] px-3 py-1 text-sm text-[#c8d2d8]">Artist: {artist}</span>}
                                 {(minPrice !== "" || maxPrice !== "") && (
-                                    <span className="rounded bg-gray-200 px-2 py-1 text-sm">Price: {minPrice || "0"} - {maxPrice || "∞"}</span>
+                                    <span className="rounded-full border border-[#24313a] bg-[#0d1217] px-3 py-1 text-sm text-[#c8d2d8]">Price: {minPrice || "0"} - {maxPrice || "∞"}</span>
                                 )}
                                 <button
                                     onClick={clearFilters}
-                                    className="ml-2 rounded bg-gray-900 px-3 py-1 text-white text-sm"
+                                    className="ml-1 rounded-full bg-[#cf6b46] px-3 py-1 text-sm font-medium text-white transition hover:bg-[#b95f3d]"
                                 >
                                     Clear filters
                                 </button>
@@ -266,7 +272,7 @@ export default function ArtworkCatalogue() {
 
                     <button
                         onClick={startAdd}
-                        className="rounded bg-green-700 px-4 py-2 text-white"
+                        className="rounded-xl bg-[#cf6b46] px-4 py-2 font-semibold text-white transition hover:bg-[#b95f3d]"
                     >
                         Add New Artwork
                     </button>
@@ -282,26 +288,26 @@ export default function ArtworkCatalogue() {
                 )}
 
                 {loading && (
-                    <p className="mt-8 text-gray-700">Loading artworks...</p>
+                    <p className="glass-panel mt-8 rounded-2xl p-4 text-[#d1dbe1]">Loading artworks...</p>
                 )}
 
                 {error && (
-                    <p className="mt-8 rounded bg-red-100 p-4 text-red-700">
+                    <p className="mt-8 rounded-2xl border border-[#64312a] bg-[#2a1412] p-4 text-[#ffb1a6]">
                         {error}
                     </p>
                 )}
 
                 {!loading && !error && artworks.length === 0 && (
-                    <p className="mt-8 text-gray-700">No artworks found.</p>
+                    <p className="glass-panel mt-8 rounded-2xl p-6 text-[#d1dbe1]">No artworks found.</p>
                 )}
 
                 {!loading && !error && artworks.length > 0 && (
                     <>
                         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                            {artworks.map((artwork) => (
+                            {artworks.map((artwork, index) => (
                                 <ArtworkCard
                                     key={artwork.objectID ?? artwork._id}
-                                    artwork={artwork}
+                                    artwork={{ ...artwork, _delay: `${index * 70}ms` }}
                                     onEdit={startEdit}
                                     onDelete={(id) => {
                                         // Optimistically remove the item from UI
@@ -322,33 +328,33 @@ export default function ArtworkCatalogue() {
                             <button
                                 onClick={() => goToPage(page - 1)}
                                 disabled={page === 1}
-                                className="rounded bg-gray-900 px-4 py-2 text-white disabled:cursor-not-allowed disabled:bg-gray-400"
+                                className="rounded-xl bg-[#d76e49] px-4 py-2 font-medium text-white transition hover:bg-[#c25f3a] disabled:cursor-not-allowed disabled:bg-[#5d6670]"
                             >
                                 Previous
                             </button>
 
-                            <span className="text-gray-700">
+                            <span className="rounded-full border border-[#24313a] bg-[#0d1217] px-4 py-2 text-[#d1dbe1]">
                                 Page {page} of {totalPages}
                             </span>
 
                             <button
                                 onClick={() => goToPage(page + 1)}
                                 disabled={page === totalPages}
-                                className="rounded bg-gray-900 px-4 py-2 text-white disabled:cursor-not-allowed disabled:bg-gray-400"
+                                className="rounded-xl bg-[#d76e49] px-4 py-2 font-medium text-white transition hover:bg-[#c25f3a] disabled:cursor-not-allowed disabled:bg-[#5d6670]"
                             >
                                 Next
                             </button>
                         </div>
 
                         <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-                            <label className="text-sm text-gray-700" htmlFor="page-size">
+                            <label className="text-sm text-[#b6c2c9]" htmlFor="page-size">
                                 Per page
                             </label>
                             <select
                                 id="page-size"
                                 value={pageSize}
                                 onChange={changePageSize}
-                                className="rounded border border-gray-300 px-2 py-1 text-gray-900"
+                                className="dark-control rounded-xl px-3 py-1.5"
                             >
                                 {[10, 12, 15, 20, 50].map((size) => (
                                     <option key={size} value={size}>{size}</option>
@@ -356,7 +362,7 @@ export default function ArtworkCatalogue() {
                             </select>
 
                             <form onSubmit={handleJumpToPage} className="flex items-center gap-2">
-                                <label className="text-sm text-gray-700" htmlFor="jump-page">
+                                <label className="text-sm text-[#b6c2c9]" htmlFor="jump-page">
                                     Jump to
                                 </label>
                                 <input
@@ -366,11 +372,11 @@ export default function ArtworkCatalogue() {
                                     max={totalPages}
                                     value={jumpPage}
                                     onChange={(e) => setJumpPage(e.target.value)}
-                                    className="w-20 rounded border border-gray-300 px-2 py-1 text-gray-900"
+                                    className="dark-control w-20 rounded-xl px-2 py-1.5"
                                 />
                                 <button
                                     type="submit"
-                                    className="rounded bg-gray-900 px-3 py-1 text-sm text-white"
+                                    className="rounded-xl bg-[#cf6b46] px-3 py-1.5 text-sm font-medium text-white transition hover:bg-[#b95f3d]"
                                 >
                                     Go
                                 </button>

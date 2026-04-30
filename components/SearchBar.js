@@ -21,29 +21,29 @@ export default function SearchBar({
     artists = [],
 }) {
     return (
-        <form onSubmit={onSubmit} className="mt-6 space-y-3">
-            <div className="flex gap-3">
+        <form onSubmit={onSubmit} className="glass-panel mt-6 space-y-3 rounded-2xl p-4 fade-rise">
+            <div className="flex flex-wrap gap-3">
                 <input
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search by title, artist, medium, or ID..."
-                    className="flex-1 rounded border border-gray-300 px-4 py-2 text-gray-900 shadow-sm focus:border-gray-900 focus:outline-none"
+                    className="dark-control min-w-64 flex-1 rounded-xl px-4 py-2.5 shadow-sm outline-none transition focus:border-[#cf6b46] focus:ring-2 focus:ring-[#cf6b46]/20"
                 />
 
                 <button
                     type="submit"
-                    className="rounded bg-gray-900 px-5 py-2 font-medium text-white hover:bg-gray-700"
+                    className="rounded-xl bg-[#cf6b46] px-5 py-2.5 font-semibold text-white transition hover:bg-[#b95f3d]"
                 >
                     Search
                 </button>
             </div>
 
-            <div className="flex gap-3 flex-wrap">
+            <div className="flex flex-wrap gap-3">
                 <select
                     value={department}
                     onChange={(e) => setDepartment(e.target.value)}
-                    className="rounded border border-gray-300 px-3 py-2 text-gray-900"
+                    className="dark-control rounded-xl px-3 py-2 outline-none transition focus:border-[#cf6b46]"
                 >
                     <option value="">All Departments</option>
                     {departments.map((d) => (
@@ -54,7 +54,7 @@ export default function SearchBar({
                 <select
                     value={classification}
                     onChange={(e) => setClassification(e.target.value)}
-                    className="rounded border border-gray-300 px-3 py-2 text-gray-900"
+                    className="dark-control rounded-xl px-3 py-2 outline-none transition focus:border-[#cf6b46]"
                 >
                     <option value="">All Classifications</option>
                     {classifications.map((c) => (
@@ -65,7 +65,7 @@ export default function SearchBar({
                 <select
                     value={artist}
                     onChange={(e) => setArtist(e.target.value)}
-                    className="rounded border border-gray-300 px-3 py-2 text-gray-900"
+                    className="dark-control rounded-xl px-3 py-2 outline-none transition focus:border-[#cf6b46]"
                 >
                     <option value="">All Artists</option>
                     {artists.map((a) => (
@@ -78,7 +78,7 @@ export default function SearchBar({
                     value={minPrice ?? ""}
                     onChange={(e) => setMinPrice(e.target.value)}
                     placeholder="Min price"
-                    className="w-28 rounded border border-gray-300 px-3 py-2 text-gray-900"
+                    className="dark-control w-28 rounded-xl px-3 py-2 outline-none transition focus:border-[#cf6b46]"
                 />
 
                 <input
@@ -86,13 +86,13 @@ export default function SearchBar({
                     value={maxPrice ?? ""}
                     onChange={(e) => setMaxPrice(e.target.value)}
                     placeholder="Max price"
-                    className="w-28 rounded border border-gray-300 px-3 py-2 text-gray-900"
+                    className="dark-control w-28 rounded-xl px-3 py-2 outline-none transition focus:border-[#cf6b46]"
                 />
 
                 <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
-                    className="rounded border border-gray-300 px-3 py-2 text-gray-900"
+                    className="dark-control rounded-xl px-3 py-2 outline-none transition focus:border-[#cf6b46]"
                 >
                     <option value="objectID">Sort by ID</option>
                     <option value="title">Sort by Title</option>
@@ -103,7 +103,7 @@ export default function SearchBar({
                 <select
                     value={sortDir}
                     onChange={(e) => setSortDir(e.target.value)}
-                    className="rounded border border-gray-300 px-3 py-2 text-gray-900"
+                    className="dark-control rounded-xl px-3 py-2 outline-none transition focus:border-[#cf6b46]"
                 >
                     <option value="asc">Ascending</option>
                     <option value="desc">Descending</option>

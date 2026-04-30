@@ -53,23 +53,23 @@ export default function ArtworkForm({ mode, initialData, onSubmit, onCancel }) {
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
-            <div className="absolute inset-0 bg-black/50" onClick={onCancel} />
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" onClick={onCancel} />
 
             <form
                 onSubmit={handleSubmit}
-                className="relative z-10 mx-4 w-full max-w-2xl rounded bg-white p-6 shadow-lg max-h-[90vh] overflow-y-auto"
+                className="dark-surface relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl p-6"
             >
-                <h2 className="mb-6 text-2xl font-bold text-gray-900">
+                <h2 className="mb-6 text-3xl font-semibold text-[#edf3f7]">
                     {mode === "edit" ? "Edit Artwork" : "Add New Artwork"}
                 </h2>
 
                 {/* Basic Information */}
                 <div className="mb-6">
-                    <h3 className="mb-3 text-lg font-semibold text-gray-800">Basic Information</h3>
+                    <h3 className="mb-3 text-lg font-semibold text-[#d7e0e6]">Basic Information</h3>
 
                     <div className="mb-4">
-                        <label className="block mb-1 text-sm font-medium text-gray-700">
+                        <label className="block mb-1 text-sm font-semibold text-[#d7e0e6]">
                             Title *
                         </label>
                         <input
@@ -78,12 +78,12 @@ export default function ArtworkForm({ mode, initialData, onSubmit, onCancel }) {
                             onChange={handleChange}
                             placeholder="e.g., Starry Night"
                             required
-                            className="w-full rounded border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:border-gray-900 focus:outline-none"
+                            className="dark-control w-full rounded-xl px-3 py-2 outline-none transition focus:border-[#cf6b46] focus:ring-2 focus:ring-[#cf6b46]/20"
                         />
                     </div>
 
                     <div className="mb-4">
-                        <label className="block mb-1 text-sm font-medium text-gray-700">
+                        <label className="block mb-1 text-sm font-semibold text-[#d7e0e6]">
                             Artists
                         </label>
                         <input
@@ -91,12 +91,12 @@ export default function ArtworkForm({ mode, initialData, onSubmit, onCancel }) {
                             value={formData.artistText}
                             onChange={handleChange}
                             placeholder="e.g., Vincent van Gogh, Pablo Picasso (separate with commas)"
-                            className="w-full rounded border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:border-gray-900 focus:outline-none"
+                            className="dark-control w-full rounded-xl px-3 py-2 outline-none transition focus:border-[#cf6b46] focus:ring-2 focus:ring-[#cf6b46]/20"
                         />
                     </div>
 
                     <div className="mb-4">
-                        <label className="block mb-1 text-sm font-medium text-gray-700">
+                        <label className="block mb-1 text-sm font-semibold text-[#d7e0e6]">
                             Date
                         </label>
                         <input
@@ -104,17 +104,17 @@ export default function ArtworkForm({ mode, initialData, onSubmit, onCancel }) {
                             value={formData.date}
                             onChange={handleChange}
                             placeholder="e.g., 1889"
-                            className="w-full rounded border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:border-gray-900 focus:outline-none"
+                            className="dark-control w-full rounded-xl px-3 py-2 outline-none transition focus:border-[#cf6b46] focus:ring-2 focus:ring-[#cf6b46]/20"
                         />
                     </div>
                 </div>
 
                 {/* Artwork Details */}
                 <div className="mb-6">
-                    <h3 className="mb-3 text-lg font-semibold text-gray-800">Artwork Details</h3>
+                    <h3 className="mb-3 text-lg font-semibold text-[#d7e0e6]">Artwork Details</h3>
 
                     <div className="mb-4">
-                        <label className="block mb-1 text-sm font-medium text-gray-700">
+                        <label className="block mb-1 text-sm font-semibold text-[#d7e0e6]">
                             Medium
                         </label>
                         <input
@@ -122,13 +122,13 @@ export default function ArtworkForm({ mode, initialData, onSubmit, onCancel }) {
                             value={formData.medium}
                             onChange={handleChange}
                             placeholder="e.g., Oil on canvas"
-                            className="w-full rounded border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:border-gray-900 focus:outline-none"
+                            className="dark-control w-full rounded-xl px-3 py-2 outline-none transition focus:border-[#cf6b46] focus:ring-2 focus:ring-[#cf6b46]/20"
                         />
                     </div>
 
                     <div className="grid gap-4 md:grid-cols-2">
                         <div>
-                            <label className="block mb-1 text-sm font-medium text-gray-700">
+                            <label className="block mb-1 text-sm font-semibold text-[#d7e0e6]">
                                 Department
                             </label>
                             <input
@@ -136,12 +136,12 @@ export default function ArtworkForm({ mode, initialData, onSubmit, onCancel }) {
                                 value={formData.department}
                                 onChange={handleChange}
                                 placeholder="e.g., Painting"
-                                className="w-full rounded border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:border-gray-900 focus:outline-none"
+                                className="dark-control w-full rounded-xl px-3 py-2 outline-none transition focus:border-[#cf6b46] focus:ring-2 focus:ring-[#cf6b46]/20"
                             />
                         </div>
 
                         <div>
-                            <label className="block mb-1 text-sm font-medium text-gray-700">
+                            <label className="block mb-1 text-sm font-semibold text-[#d7e0e6]">
                                 Classification
                             </label>
                             <input
@@ -149,7 +149,7 @@ export default function ArtworkForm({ mode, initialData, onSubmit, onCancel }) {
                                 value={formData.classification}
                                 onChange={handleChange}
                                 placeholder="e.g., Modern Art"
-                                className="w-full rounded border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:border-gray-900 focus:outline-none"
+                                className="dark-control w-full rounded-xl px-3 py-2 outline-none transition focus:border-[#cf6b46] focus:ring-2 focus:ring-[#cf6b46]/20"
                             />
                         </div>
                     </div>
@@ -157,10 +157,10 @@ export default function ArtworkForm({ mode, initialData, onSubmit, onCancel }) {
 
                 {/* URLs */}
                 <div className="mb-6">
-                    <h3 className="mb-3 text-lg font-semibold text-gray-800">Links</h3>
+                    <h3 className="mb-3 text-lg font-semibold text-[#d7e0e6]">Links</h3>
 
                     <div className="mb-4">
-                        <label className="block mb-1 text-sm font-medium text-gray-700">
+                        <label className="block mb-1 text-sm font-semibold text-[#d7e0e6]">
                             Image URL
                         </label>
                         <input
@@ -168,12 +168,12 @@ export default function ArtworkForm({ mode, initialData, onSubmit, onCancel }) {
                             value={formData.imageURL}
                             onChange={handleChange}
                             placeholder="https://example.com/image.jpg"
-                            className="w-full rounded border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:border-gray-900 focus:outline-none"
+                            className="dark-control w-full rounded-xl px-3 py-2 outline-none transition focus:border-[#cf6b46] focus:ring-2 focus:ring-[#cf6b46]/20"
                         />
                     </div>
 
                     <div>
-                        <label className="block mb-1 text-sm font-medium text-gray-700">
+                        <label className="block mb-1 text-sm font-semibold text-[#d7e0e6]">
                             Original Record URL
                         </label>
                         <input
@@ -181,21 +181,21 @@ export default function ArtworkForm({ mode, initialData, onSubmit, onCancel }) {
                             value={formData.url}
                             onChange={handleChange}
                             placeholder="https://www.moma.org/collection/..."
-                            className="w-full rounded border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:border-gray-900 focus:outline-none"
+                            className="dark-control w-full rounded-xl px-3 py-2 outline-none transition focus:border-[#cf6b46] focus:ring-2 focus:ring-[#cf6b46]/20"
                         />
                     </div>
                 </div>
 
                 {error && (
-                    <p className="mb-4 rounded bg-red-100 p-3 text-sm text-red-700">{error}</p>
+                    <p className="mb-4 rounded-xl border border-[#64312a] bg-[#2a1412] p-3 text-sm text-[#ffb1a6]">{error}</p>
                 )}
 
-                <div className="flex justify-end gap-3 pt-4 border-t">
+                <div className="flex justify-end gap-3 border-t border-[#24313a] pt-4">
                     <button
                         type="button"
                         onClick={onCancel}
                         disabled={loading}
-                        className="rounded bg-gray-500 px-4 py-2 text-white disabled:opacity-60 hover:bg-gray-600"
+                        className="rounded-xl border border-[#2a3945] bg-[#10171d] px-4 py-2 font-medium text-[#dbe5ea] transition hover:bg-[#151e25] disabled:opacity-60"
                     >
                         Cancel
                     </button>
@@ -203,7 +203,7 @@ export default function ArtworkForm({ mode, initialData, onSubmit, onCancel }) {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="rounded bg-green-700 px-4 py-2 text-white disabled:opacity-60 hover:bg-green-800"
+                        className="rounded-xl bg-[#cf6b46] px-4 py-2 font-semibold text-white transition hover:bg-[#b95f3d] disabled:opacity-60"
                     >
                         {loading
                             ? mode === "edit"
