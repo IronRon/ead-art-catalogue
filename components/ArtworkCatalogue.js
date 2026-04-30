@@ -212,8 +212,8 @@ export default function ArtworkCatalogue() {
             <div className="pointer-events-none absolute left-0 top-0 h-72 w-72 rounded-full bg-[#cf6b46]/15 blur-3xl" />
             <div className="pointer-events-none absolute bottom-0 right-0 h-80 w-80 rounded-full bg-[#12303b]/15 blur-3xl" />
 
-            <div className="relative mx-auto max-w-7xl fade-rise">
-                <header className="glass-panel mb-8 rounded-3xl p-6 sm:p-8">
+            <div className="relative mx-auto max-w-7xl">
+                <header className="glass-panel fade-rise mb-8 rounded-3xl p-6 sm:p-8">
                     <p className="inline-flex rounded-full border border-[#4f2f21] bg-[#22140f] px-3 py-1 text-xs font-semibold tracking-wide text-[#ffb894]">
                         CURATED COLLECTION
                     </p>
