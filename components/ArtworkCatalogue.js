@@ -8,6 +8,13 @@ import ArtworkForm from "./ArtworkForm";
 export default function ArtworkCatalogue() {
     const [artworks, setArtworks] = useState([]);
     const [search, setSearch] = useState("");
+    const [department, setDepartment] = useState("");
+    const [classification, setClassification] = useState("");
+    const [artist, setArtist] = useState("");
+    const [minPrice, setMinPrice] = useState("");
+    const [maxPrice, setMaxPrice] = useState("");
+    const [sortBy, setSortBy] = useState("objectID");
+    const [sortDir, setSortDir] = useState("asc");
     const [page, setPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
     const [loading, setLoading] = useState(true);
@@ -15,14 +22,34 @@ export default function ArtworkCatalogue() {
     const [showForm, setShowForm] = useState(false);
     const [editingArtwork, setEditingArtwork] = useState(null);
 
-    async function loadArtworks() {
+    async function loadArtworks(overrides = {}) {
         try {
             setLoading(true);
             setError("");
 
-            const url = `/api/artworks?search=${encodeURIComponent(
-                search
-            )}&page=${page}&limit=12`;
+            const qSearch = overrides.search ?? search;
+            const qDepartment = overrides.department ?? department;
+            const qClassification = overrides.classification ?? classification;
+            const qArtist = overrides.artist ?? artist;
+            const qMinPrice = overrides.minPrice ?? minPrice;
+            const qMaxPrice = overrides.maxPrice ?? maxPrice;
+            const qSortBy = overrides.sortBy ?? sortBy;
+            const qSortDir = overrides.sortDir ?? sortDir;
+            const qPage = overrides.page ?? page;
+
+            const params = new URLSearchParams();
+            if (qSearch) params.set("search", qSearch);
+            if (qDepartment) params.set("department", qDepartment);
+            if (qClassification) params.set("classification", qClassification);
+            if (qArtist) params.set("artist", qArtist);
+            if (qMinPrice !== "" && qMinPrice !== null && qMinPrice !== undefined) params.set("minPrice", String(qMinPrice));
+            if (qMaxPrice !== "" && qMaxPrice !== null && qMaxPrice !== undefined) params.set("maxPrice", String(qMaxPrice));
+            if (qSortBy) params.set("sortBy", qSortBy);
+            if (qSortDir) params.set("sortDir", qSortDir);
+            params.set("page", String(qPage));
+            params.set("limit", "12");
+
+            const url = `/api/artworks?${params.toString()}`;
 
             const response = await fetch(url);
 
@@ -54,6 +81,26 @@ export default function ArtworkCatalogue() {
     function startAdd() {
         setEditingArtwork(null);
         setShowForm(true);
+    }
+
+    function clearFilters() {
+        setSearch("");
+        setDepartment("");
+        setClassification("");
+        setArtist("");
+        setMinPrice("");
+        setMaxPrice("");
+        setPage(1);
+        // Fetch cleared results immediately
+        loadArtworks({
+            page: 1,
+            search: "",
+            department: "",
+            classification: "",
+            artist: "",
+            minPrice: "",
+            maxPrice: "",
+        });
     }
 
     function startEdit(artwork) {
@@ -114,18 +161,56 @@ export default function ArtworkCatalogue() {
                     </p>
                 </header>
 
-                <SearchBar
-                    search={search}
-                    setSearch={setSearch}
-                    onSubmit={handleSearchSubmit}
-                />
+                    <SearchBar
+                        search={search}
+                        setSearch={setSearch}
+                        onSubmit={handleSearchSubmit}
+                        department={department}
+                        setDepartment={setDepartment}
+                        classification={classification}
+                        setClassification={setClassification}
+                        artist={artist}
+                        setArtist={setArtist}
+                        minPrice={minPrice}
+                        setMinPrice={setMinPrice}
+                        maxPrice={maxPrice}
+                        setMaxPrice={setMaxPrice}
+                        sortBy={sortBy}
+                        setSortBy={setSortBy}
+                        sortDir={sortDir}
+                        setSortDir={setSortDir}
+                        departments={Array.from(new Set(artworks.map(a => a.department).filter(Boolean)))}
+                        classifications={Array.from(new Set(artworks.map(a => a.classification).filter(Boolean)))}
+                    />
 
-                <button
-                    onClick={startAdd}
-                    className="mt-6 rounded bg-green-700 px-4 py-2 text-white"
-                >
-                    Add New Artwork
-                </button>
+                <div className="mt-4 flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-2">
+                        {(search || department || classification || artist || minPrice || maxPrice) && (
+                            <div className="flex flex-wrap items-center gap-2">
+                                {search && <span className="rounded bg-gray-200 px-2 py-1 text-sm">Search: {search}</span>}
+                                {department && <span className="rounded bg-gray-200 px-2 py-1 text-sm">Department: {department}</span>}
+                                {classification && <span className="rounded bg-gray-200 px-2 py-1 text-sm">Classification: {classification}</span>}
+                                {artist && <span className="rounded bg-gray-200 px-2 py-1 text-sm">Artist: {artist}</span>}
+                                {(minPrice !== "" || maxPrice !== "") && (
+                                    <span className="rounded bg-gray-200 px-2 py-1 text-sm">Price: {minPrice || "0"} - {maxPrice || "∞"}</span>
+                                )}
+                                <button
+                                    onClick={clearFilters}
+                                    className="ml-2 rounded bg-gray-900 px-3 py-1 text-white text-sm"
+                                >
+                                    Clear filters
+                                </button>
+                            </div>
+                        )}
+                    </div>
+
+                    <button
+                        onClick={startAdd}
+                        className="rounded bg-green-700 px-4 py-2 text-white"
+                    >
+                        Add New Artwork
+                    </button>
+                </div>
 
                 {showForm && (
                     <ArtworkForm

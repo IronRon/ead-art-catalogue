@@ -19,11 +19,19 @@ export async function GET(request) {
     const search = searchParams.get("search") || "";
     const department = searchParams.get("department") || "";
     const classification = searchParams.get("classification") || "";
+    const artist = searchParams.get("artist") || "";
+    const minPrice = searchParams.get("minPrice");
+    const maxPrice = searchParams.get("maxPrice");
 
     // Get pagination parameters (convert to numbers, use sensible defaults).
     const page = Number(searchParams.get("page")) || 1;
     const limit = Number(searchParams.get("limit")) || 20;  // default: 20 items per page
     const skip = (page - 1) * limit;  // e.g. page 2 with limit 20 skips first 20 docs
+
+    // Sorting
+    const sortBy = searchParams.get("sortBy") || "objectID";
+    const sortDir = (searchParams.get("sortDir") || "asc").toLowerCase();
+    const sortOrder = sortDir === "desc" ? -1 : 1;
 
     // Build a MongoDB filter object based on query params.
     const filter = {};
@@ -48,13 +56,41 @@ export async function GET(request) {
       filter.classification = classification;
     }
 
+    // Filter by artist name (case-insensitive). Matching against array field `artists`.
+    if (artist) {
+      filter.artists = { $regex: artist, $options: "i" };
+    }
+
+    // Price range filtering. Convert to numbers when provided.
+    const priceFilter = {};
+    if (minPrice !== null && minPrice !== undefined && minPrice !== "") {
+      const min = Number(minPrice);
+      if (!isNaN(min)) priceFilter.$gte = min;
+    }
+    if (maxPrice !== null && maxPrice !== undefined && maxPrice !== "") {
+      const max = Number(maxPrice);
+      if (!isNaN(max)) priceFilter.$lte = max;
+    }
+    if (Object.keys(priceFilter).length > 0) {
+      filter.price = priceFilter;
+    }
+
     // Query the database using the filter object.
     // .find() retrieves matching documents.
     // .sort() orders by objectID ascending.
     // .skip() and .limit() handle pagination.
     // .lean() returns plain objects instead of Mongoose wrappers (faster).
+    // Build sort object safely from allowed fields
+    const allowedSort = ["objectID", "title", "artists", "department", "classification", "price"];
+    const sortObj = {};
+    if (allowedSort.includes(sortBy)) {
+      sortObj[sortBy] = sortOrder;
+    } else {
+      sortObj.objectID = 1;
+    }
+
     const artworks = await Artwork.find(filter)
-      .sort({ objectID: 1 })
+      .sort(sortObj)
       .skip(skip)
       .limit(limit)
       .lean();
