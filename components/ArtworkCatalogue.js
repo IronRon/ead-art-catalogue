@@ -6,6 +6,7 @@ import SearchBar from "./SearchBar";
 import ArtworkForm from "./ArtworkForm";
 import AuthPanel from "./AuthPanel";
 import PurchaseHistory from "./PurchaseHistory";
+import Link from "next/link";
 
 export default function ArtworkCatalogue() {
     const [artworks, setArtworks] = useState([]);
@@ -311,6 +312,14 @@ export default function ArtworkCatalogue() {
                         Explore, filter, and manage artwork records in a gallery-inspired
                         interface designed for fast discovery and smooth editing.
                     </p>
+                    <div className="mt-5">
+                        <Link
+                            href="/about"
+                            className="inline-flex rounded-xl border border-[#4f2f21] bg-[#22140f] px-4 py-2 font-semibold text-[#ffb894] transition hover:bg-[#2d1a12]"
+                        >
+                            About this page
+                        </Link>
+                    </div>
                 </header>
 
                 {/* Top area: header + search */}
@@ -359,143 +368,143 @@ export default function ArtworkCatalogue() {
 
                     <main className="order-1 lg:order-2">
 
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-                    <div className="flex items-center gap-2">
-                        {(search || department || classification || artist || minPrice || maxPrice) && (
-                            <div className="flex flex-wrap items-center gap-2">
-                                {search && <span className="rounded-full border border-[#24313a] bg-[#0d1217] px-3 py-1 text-sm text-[#c8d2d8]">Search: {search}</span>}
-                                {department && <span className="rounded-full border border-[#24313a] bg-[#0d1217] px-3 py-1 text-sm text-[#c8d2d8]">Department: {department}</span>}
-                                {classification && <span className="rounded-full border border-[#24313a] bg-[#0d1217] px-3 py-1 text-sm text-[#c8d2d8]">Classification: {classification}</span>}
-                                {artist && <span className="rounded-full border border-[#24313a] bg-[#0d1217] px-3 py-1 text-sm text-[#c8d2d8]">Artist: {artist}</span>}
-                                {(minPrice !== "" || maxPrice !== "") && (
-                                    <span className="rounded-full border border-[#24313a] bg-[#0d1217] px-3 py-1 text-sm text-[#c8d2d8]">Price: {minPrice || "0"} - {maxPrice || "∞"}</span>
+                        <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+                            <div className="flex items-center gap-2">
+                                {(search || department || classification || artist || minPrice || maxPrice) && (
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        {search && <span className="rounded-full border border-[#24313a] bg-[#0d1217] px-3 py-1 text-sm text-[#c8d2d8]">Search: {search}</span>}
+                                        {department && <span className="rounded-full border border-[#24313a] bg-[#0d1217] px-3 py-1 text-sm text-[#c8d2d8]">Department: {department}</span>}
+                                        {classification && <span className="rounded-full border border-[#24313a] bg-[#0d1217] px-3 py-1 text-sm text-[#c8d2d8]">Classification: {classification}</span>}
+                                        {artist && <span className="rounded-full border border-[#24313a] bg-[#0d1217] px-3 py-1 text-sm text-[#c8d2d8]">Artist: {artist}</span>}
+                                        {(minPrice !== "" || maxPrice !== "") && (
+                                            <span className="rounded-full border border-[#24313a] bg-[#0d1217] px-3 py-1 text-sm text-[#c8d2d8]">Price: {minPrice || "0"} - {maxPrice || "∞"}</span>
+                                        )}
+                                        <button
+                                            onClick={clearFilters}
+                                            className="ml-1 rounded-full bg-[#cf6b46] px-3 py-1 text-sm font-medium text-white transition hover:bg-[#b95f3d]"
+                                        >
+                                            Clear filters
+                                        </button>
+                                    </div>
                                 )}
-                                <button
-                                    onClick={clearFilters}
-                                    className="ml-1 rounded-full bg-[#cf6b46] px-3 py-1 text-sm font-medium text-white transition hover:bg-[#b95f3d]"
-                                >
-                                    Clear filters
-                                </button>
                             </div>
+
+                            <button
+                                onClick={startAdd}
+                                className="rounded-xl bg-[#cf6b46] px-4 py-2 font-semibold text-white transition hover:bg-[#b95f3d]"
+                            >
+                                Add New Artwork
+                            </button>
+                        </div>
+
+                        {showForm && (
+                            <ArtworkForm
+                                mode={editingArtwork ? "edit" : "add"}
+                                initialData={editingArtwork}
+                                onSubmit={saveArtwork}
+                                onCancel={cancelForm}
+                            />
                         )}
-                        </div>
 
-                    <button
-                        onClick={startAdd}
-                        className="rounded-xl bg-[#cf6b46] px-4 py-2 font-semibold text-white transition hover:bg-[#b95f3d]"
-                    >
-                        Add New Artwork
-                    </button>
-                </div>
+                        {loading && (
+                            <p className="glass-panel mt-8 rounded-2xl p-4 text-[#d1dbe1]">Loading artworks...</p>
+                        )}
 
-                {showForm && (
-                    <ArtworkForm
-                        mode={editingArtwork ? "edit" : "add"}
-                        initialData={editingArtwork}
-                        onSubmit={saveArtwork}
-                        onCancel={cancelForm}
-                    />
-                )}
+                        {error && (
+                            <p className="mt-8 rounded-2xl border border-[#64312a] bg-[#2a1412] p-4 text-[#ffb1a6]">
+                                {error}
+                            </p>
+                        )}
 
-                {loading && (
-                    <p className="glass-panel mt-8 rounded-2xl p-4 text-[#d1dbe1]">Loading artworks...</p>
-                )}
+                        {!loading && !error && artworks.length === 0 && (
+                            <p className="glass-panel mt-8 rounded-2xl p-6 text-[#d1dbe1]">No artworks found.</p>
+                        )}
 
-                {error && (
-                    <p className="mt-8 rounded-2xl border border-[#64312a] bg-[#2a1412] p-4 text-[#ffb1a6]">
-                        {error}
-                    </p>
-                )}
+                        {!loading && !error && artworks.length > 0 && (
+                            <>
+                                <div className="mt-8 grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3">
+                                    {artworks.map((artwork, index) => (
+                                        <ArtworkCard
+                                            key={artwork.objectID ?? artwork._id}
+                                            artwork={{ ...artwork, _delay: `${index * 70}ms` }}
+                                            currentUser={currentUser}
+                                            onPurchase={purchaseArtwork}
+                                            onEdit={startEdit}
+                                            onDelete={(id) => {
+                                                // Optimistically remove the item from UI
+                                                setArtworks((current) =>
+                                                    current.filter((a) => String(a.objectID) !== String(id))
+                                                );
 
-                {!loading && !error && artworks.length === 0 && (
-                    <p className="glass-panel mt-8 rounded-2xl p-6 text-[#d1dbe1]">No artworks found.</p>
-                )}
+                                                // Refresh the current page from server so the page is refilled
+                                                // (fetches the next item if available). This is a light-weight
+                                                // API call and avoids a full browser reload.
+                                                loadArtworks();
+                                            }}
+                                        />
+                                    ))}
+                                </div>
 
-                {!loading && !error && artworks.length > 0 && (
-                    <>
-                        <div className="mt-8 grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3">
-                            {artworks.map((artwork, index) => (
-                                <ArtworkCard
-                                    key={artwork.objectID ?? artwork._id}
-                                    artwork={{ ...artwork, _delay: `${index * 70}ms` }}
-                                    currentUser={currentUser}
-                                    onPurchase={purchaseArtwork}
-                                    onEdit={startEdit}
-                                    onDelete={(id) => {
-                                        // Optimistically remove the item from UI
-                                        setArtworks((current) =>
-                                            current.filter((a) => String(a.objectID) !== String(id))
-                                        );
+                                <div className="mt-8 flex items-center justify-center gap-4">
+                                    <button
+                                        onClick={() => goToPage(page - 1)}
+                                        disabled={page === 1}
+                                        className="rounded-xl bg-[#d76e49] px-4 py-2 font-medium text-white transition hover:bg-[#c25f3a] disabled:cursor-not-allowed disabled:bg-[#5d6670]"
+                                    >
+                                        Previous
+                                    </button>
 
-                                        // Refresh the current page from server so the page is refilled
-                                        // (fetches the next item if available). This is a light-weight
-                                        // API call and avoids a full browser reload.
-                                        loadArtworks();
-                                    }}
-                                />
-                            ))}
-                        </div>
+                                    <span className="rounded-full border border-[#24313a] bg-[#0d1217] px-4 py-2 text-[#d1dbe1]">
+                                        Page {page} of {totalPages}
+                                    </span>
 
-                        <div className="mt-8 flex items-center justify-center gap-4">
-                            <button
-                                onClick={() => goToPage(page - 1)}
-                                disabled={page === 1}
-                                className="rounded-xl bg-[#d76e49] px-4 py-2 font-medium text-white transition hover:bg-[#c25f3a] disabled:cursor-not-allowed disabled:bg-[#5d6670]"
-                            >
-                                Previous
-                            </button>
+                                    <button
+                                        onClick={() => goToPage(page + 1)}
+                                        disabled={page === totalPages}
+                                        className="rounded-xl bg-[#d76e49] px-4 py-2 font-medium text-white transition hover:bg-[#c25f3a] disabled:cursor-not-allowed disabled:bg-[#5d6670]"
+                                    >
+                                        Next
+                                    </button>
+                                </div>
 
-                            <span className="rounded-full border border-[#24313a] bg-[#0d1217] px-4 py-2 text-[#d1dbe1]">
-                                Page {page} of {totalPages}
-                            </span>
+                                <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+                                    <label className="text-sm text-[#b6c2c9]" htmlFor="page-size">
+                                        Per page
+                                    </label>
+                                    <select
+                                        id="page-size"
+                                        value={pageSize}
+                                        onChange={changePageSize}
+                                        className="dark-control rounded-xl px-3 py-1.5"
+                                    >
+                                        {[10, 12, 15, 20, 50].map((size) => (
+                                            <option key={size} value={size}>{size}</option>
+                                        ))}
+                                    </select>
 
-                            <button
-                                onClick={() => goToPage(page + 1)}
-                                disabled={page === totalPages}
-                                className="rounded-xl bg-[#d76e49] px-4 py-2 font-medium text-white transition hover:bg-[#c25f3a] disabled:cursor-not-allowed disabled:bg-[#5d6670]"
-                            >
-                                Next
-                            </button>
-                        </div>
-
-                        <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-                            <label className="text-sm text-[#b6c2c9]" htmlFor="page-size">
-                                Per page
-                            </label>
-                            <select
-                                id="page-size"
-                                value={pageSize}
-                                onChange={changePageSize}
-                                className="dark-control rounded-xl px-3 py-1.5"
-                            >
-                                {[10, 12, 15, 20, 50].map((size) => (
-                                    <option key={size} value={size}>{size}</option>
-                                ))}
-                            </select>
-
-                            <form onSubmit={handleJumpToPage} className="flex items-center gap-2">
-                                <label className="text-sm text-[#b6c2c9]" htmlFor="jump-page">
-                                    Jump to
-                                </label>
-                                <input
-                                    id="jump-page"
-                                    type="number"
-                                    min="1"
-                                    max={totalPages}
-                                    value={jumpPage}
-                                    onChange={(e) => setJumpPage(e.target.value)}
-                                    className="dark-control w-20 rounded-xl px-2 py-1.5"
-                                />
-                                <button
-                                    type="submit"
-                                    className="rounded-xl bg-[#cf6b46] px-3 py-1.5 text-sm font-medium text-white transition hover:bg-[#b95f3d]"
-                                >
-                                    Go
-                                </button>
-                            </form>
-                        </div>
-                    </>
-                )}
+                                    <form onSubmit={handleJumpToPage} className="flex items-center gap-2">
+                                        <label className="text-sm text-[#b6c2c9]" htmlFor="jump-page">
+                                            Jump to
+                                        </label>
+                                        <input
+                                            id="jump-page"
+                                            type="number"
+                                            min="1"
+                                            max={totalPages}
+                                            value={jumpPage}
+                                            onChange={(e) => setJumpPage(e.target.value)}
+                                            className="dark-control w-20 rounded-xl px-2 py-1.5"
+                                        />
+                                        <button
+                                            type="submit"
+                                            className="rounded-xl bg-[#cf6b46] px-3 py-1.5 text-sm font-medium text-white transition hover:bg-[#b95f3d]"
+                                        >
+                                            Go
+                                        </button>
+                                    </form>
+                                </div>
+                            </>
+                        )}
                     </main>
                 </div>
             </div>
