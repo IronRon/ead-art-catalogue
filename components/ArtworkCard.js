@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export default function ArtworkCard({ artwork, onEdit, onDelete }) {
+export default function ArtworkCard({ artwork, currentUser, onPurchase, onEdit, onDelete }) {
     const artistText =
         artwork.artists && artwork.artists.length > 0
             ? artwork.artists.join(", ")
@@ -87,6 +87,11 @@ export default function ArtworkCard({ artwork, onEdit, onDelete }) {
                         <span className="font-semibold text-[#edf3f7]">Classification:</span>{" "}
                         {artwork.classification || "N/A"}
                     </p>
+
+                    <p>
+                        <span className="font-semibold text-[#edf3f7]">Price:</span>{" "}
+                        €{artwork.price || 0}
+                    </p>
                 </div>
 
                 {artwork.url && (
@@ -102,6 +107,13 @@ export default function ArtworkCard({ artwork, onEdit, onDelete }) {
 
                 <div className="mt-4">
                     <div className="mt-4 flex gap-2">
+                        <button
+                            onClick={() => onPurchase(artwork)}
+                            disabled={!currentUser}
+                            className="rounded-xl bg-[#2f7d4f] px-3 py-1.5 text-sm font-medium text-white transition hover:bg-[#25663f] disabled:cursor-not-allowed disabled:bg-[#5d6670]"
+                        >
+                            {currentUser ? "Purchase" : "Login to buy"}
+                        </button>
                         <button
                             onClick={() => onEdit(artwork)}
                             className="rounded-xl bg-[#d76e49] px-3 py-1.5 text-sm font-medium text-white transition hover:bg-[#c45f3b]"

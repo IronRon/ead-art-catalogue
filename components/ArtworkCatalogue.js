@@ -5,6 +5,7 @@ import ArtworkCard from "./ArtworkCard";
 import SearchBar from "./SearchBar";
 import ArtworkForm from "./ArtworkForm";
 import AuthPanel from "./AuthPanel";
+import PurchaseHistory from "./PurchaseHistory";
 
 export default function ArtworkCatalogue() {
     const [artworks, setArtworks] = useState([]);
@@ -32,6 +33,8 @@ export default function ArtworkCatalogue() {
 
     const [currentUser, setCurrentUser] = useState(null);
     const [authLoading, setAuthLoading] = useState(true);
+    const [purchases, setPurchases] = useState([]);
+    const [purchaseMessage, setPurchaseMessage] = useState("");
 
     async function loadArtworks(overrides = {}) {
         try {
@@ -80,6 +83,74 @@ export default function ArtworkCatalogue() {
         }
     }
 
+    async function loadCurrentUser() {
+        try {
+            const response = await fetch("/api/auth/me");
+
+            if (!response.ok) {
+                setCurrentUser(null);
+                return;
+            }
+
+            const data = await response.json();
+            setCurrentUser(data.user);
+        } catch {
+            setCurrentUser(null);
+        } finally {
+            setAuthLoading(false);
+        }
+    }
+
+    async function loadPurchases() {
+        try {
+            const response = await fetch("/api/purchases/my");
+
+            if (!response.ok) {
+                setPurchases([]);
+                return;
+            }
+
+            const data = await response.json();
+            setPurchases(data.purchases || []);
+        } catch {
+            setPurchases([]);
+        }
+    }
+
+    async function purchaseArtwork(artwork) {
+        if (!currentUser) {
+            setPurchaseMessage("Please login before purchasing artwork.");
+            return;
+        }
+
+        try {
+            setPurchaseMessage("");
+
+            const response = await fetch("/api/purchases", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    artworkId: artwork._id,
+                }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Failed to purchase artwork");
+            }
+
+            setPurchaseMessage(`Purchased "${artwork.title}" successfully.`);
+
+            await loadCurrentUser();
+            await loadPurchases();
+        } catch (err) {
+            setPurchaseMessage(err.message);
+        }
+    }
+
     useEffect(() => {
         const timer = setTimeout(() => {
             loadArtworks();
@@ -113,26 +184,16 @@ export default function ArtworkCatalogue() {
     }, []);
 
     useEffect(() => {
-        async function loadCurrentUser() {
-            try {
-                const response = await fetch("/api/auth/me");
-
-                if (!response.ok) {
-                    setCurrentUser(null);
-                    return;
-                }
-
-                const data = await response.json();
-                setCurrentUser(data.user);
-            } catch {
-                setCurrentUser(null);
-            } finally {
-                setAuthLoading(false);
-            }
-        }
-
         loadCurrentUser();
     }, []);
+
+    useEffect(() => {
+        if (currentUser) {
+            loadPurchases();
+        } else {
+            setPurchases([]);
+        }
+    }, [currentUser]);
 
     function handleSearchSubmit(e) {
         e.preventDefault();
@@ -263,6 +324,16 @@ export default function ArtworkCatalogue() {
                     />
                 )}
 
+                {purchaseMessage && (
+                    <p className="mb-6 rounded-2xl border border-[#24313a] bg-[#0d1217] p-4 text-[#d1dbe1]">
+                        {purchaseMessage}
+                    </p>
+                )}
+
+                {currentUser && (
+                    <PurchaseHistory purchases={purchases} />
+                )}
+
                 <SearchBar
                     search={search}
                     setSearch={setSearch}
@@ -345,6 +416,8 @@ export default function ArtworkCatalogue() {
                                 <ArtworkCard
                                     key={artwork.objectID ?? artwork._id}
                                     artwork={{ ...artwork, _delay: `${index * 70}ms` }}
+                                    currentUser={currentUser}
+                                    onPurchase={purchaseArtwork}
                                     onEdit={startEdit}
                                     onDelete={(id) => {
                                         // Optimistically remove the item from UI
