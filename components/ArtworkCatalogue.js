@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import ArtworkCard from "./ArtworkCard";
 import SearchBar from "./SearchBar";
 import ArtworkForm from "./ArtworkForm";
+import AuthPanel from "./AuthPanel";
 
 export default function ArtworkCatalogue() {
     const [artworks, setArtworks] = useState([]);
@@ -28,6 +29,9 @@ export default function ArtworkCatalogue() {
     const [error, setError] = useState("");
     const [showForm, setShowForm] = useState(false);
     const [editingArtwork, setEditingArtwork] = useState(null);
+
+    const [currentUser, setCurrentUser] = useState(null);
+    const [authLoading, setAuthLoading] = useState(true);
 
     async function loadArtworks(overrides = {}) {
         try {
@@ -106,6 +110,28 @@ export default function ArtworkCatalogue() {
         }
 
         loadFilterOptions();
+    }, []);
+
+    useEffect(() => {
+        async function loadCurrentUser() {
+            try {
+                const response = await fetch("/api/auth/me");
+
+                if (!response.ok) {
+                    setCurrentUser(null);
+                    return;
+                }
+
+                const data = await response.json();
+                setCurrentUser(data.user);
+            } catch {
+                setCurrentUser(null);
+            } finally {
+                setAuthLoading(false);
+            }
+        }
+
+        loadCurrentUser();
     }, []);
 
     function handleSearchSubmit(e) {
@@ -226,28 +252,39 @@ export default function ArtworkCatalogue() {
                     </p>
                 </header>
 
-                    <SearchBar
-                        search={search}
-                        setSearch={setSearch}
-                        onSubmit={handleSearchSubmit}
-                        department={department}
-                        setDepartment={setDepartment}
-                        classification={classification}
-                        setClassification={setClassification}
-                        artist={artist}
-                        setArtist={setArtist}
-                        minPrice={minPrice}
-                        setMinPrice={setMinPrice}
-                        maxPrice={maxPrice}
-                        setMaxPrice={setMaxPrice}
-                        sortBy={sortBy}
-                        setSortBy={setSortBy}
-                        sortDir={sortDir}
-                        setSortDir={setSortDir}
-                        departments={filterOptions.departments}
-                        classifications={filterOptions.classifications}
-                        artists={filterOptions.artists}
+                {authLoading ? (
+                    <p className="glass-panel mb-8 rounded-2xl p-4 text-[#d1dbe1]">
+                        Checking login status...
+                    </p>
+                ) : (
+                    <AuthPanel
+                        currentUser={currentUser}
+                        onAuthChange={setCurrentUser}
                     />
+                )}
+
+                <SearchBar
+                    search={search}
+                    setSearch={setSearch}
+                    onSubmit={handleSearchSubmit}
+                    department={department}
+                    setDepartment={setDepartment}
+                    classification={classification}
+                    setClassification={setClassification}
+                    artist={artist}
+                    setArtist={setArtist}
+                    minPrice={minPrice}
+                    setMinPrice={setMinPrice}
+                    maxPrice={maxPrice}
+                    setMaxPrice={setMaxPrice}
+                    sortBy={sortBy}
+                    setSortBy={setSortBy}
+                    sortDir={sortDir}
+                    setSortDir={setSortDir}
+                    departments={filterOptions.departments}
+                    classifications={filterOptions.classifications}
+                    artists={filterOptions.artists}
+                />
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
                     <div className="flex items-center gap-2">
