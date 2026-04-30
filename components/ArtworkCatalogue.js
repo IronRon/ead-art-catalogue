@@ -313,51 +313,53 @@ export default function ArtworkCatalogue() {
                     </p>
                 </header>
 
-                {authLoading ? (
-                    <p className="glass-panel mb-8 rounded-2xl p-4 text-[#d1dbe1]">
-                        Checking login status...
-                    </p>
-                ) : (
-                    <AuthPanel
-                        currentUser={currentUser}
-                        onAuthChange={setCurrentUser}
+                {/* Top area: header + search */}
+                <div className="mb-8">
+                    <SearchBar
+                        search={search}
+                        setSearch={setSearch}
+                        onSubmit={handleSearchSubmit}
+                        department={department}
+                        setDepartment={setDepartment}
+                        classification={classification}
+                        setClassification={setClassification}
+                        artist={artist}
+                        setArtist={setArtist}
+                        minPrice={minPrice}
+                        setMinPrice={setMinPrice}
+                        maxPrice={maxPrice}
+                        setMaxPrice={setMaxPrice}
+                        sortBy={sortBy}
+                        setSortBy={setSortBy}
+                        sortDir={sortDir}
+                        setSortDir={setSortDir}
+                        departments={filterOptions.departments}
+                        classifications={filterOptions.classifications}
+                        artists={filterOptions.artists}
                     />
-                )}
+                </div>
 
-                {purchaseMessage && (
-                    <p className="mb-6 rounded-2xl border border-[#24313a] bg-[#0d1217] p-4 text-[#d1dbe1]">
-                        {purchaseMessage}
-                    </p>
-                )}
+                {/* Main layout: left sidebar (auth + purchases) and right content (artworks) */}
+                <div className="grid grid-cols-1 gap-8 lg:grid-cols-[320px_1fr]">
+                    <aside className="order-2 lg:order-1">
+                        {authLoading ? (
+                            <p className="glass-panel mb-6 rounded-2xl p-4 text-[#d1dbe1]">Checking login status...</p>
+                        ) : (
+                            <AuthPanel currentUser={currentUser} onAuthChange={setCurrentUser} />
+                        )}
 
-                {currentUser && (
-                    <PurchaseHistory purchases={purchases} />
-                )}
+                        {purchaseMessage && (
+                            <p className="mb-6 rounded-2xl border border-[#24313a] bg-[#0d1217] p-4 text-[#d1dbe1]">
+                                {purchaseMessage}
+                            </p>
+                        )}
 
-                <SearchBar
-                    search={search}
-                    setSearch={setSearch}
-                    onSubmit={handleSearchSubmit}
-                    department={department}
-                    setDepartment={setDepartment}
-                    classification={classification}
-                    setClassification={setClassification}
-                    artist={artist}
-                    setArtist={setArtist}
-                    minPrice={minPrice}
-                    setMinPrice={setMinPrice}
-                    maxPrice={maxPrice}
-                    setMaxPrice={setMaxPrice}
-                    sortBy={sortBy}
-                    setSortBy={setSortBy}
-                    sortDir={sortDir}
-                    setSortDir={setSortDir}
-                    departments={filterOptions.departments}
-                    classifications={filterOptions.classifications}
-                    artists={filterOptions.artists}
-                />
+                        {currentUser && <PurchaseHistory purchases={purchases} />}
+                    </aside>
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+                    <main className="order-1 lg:order-2">
+
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
                     <div className="flex items-center gap-2">
                         {(search || department || classification || artist || minPrice || maxPrice) && (
                             <div className="flex flex-wrap items-center gap-2">
@@ -376,7 +378,7 @@ export default function ArtworkCatalogue() {
                                 </button>
                             </div>
                         )}
-                    </div>
+                        </div>
 
                     <button
                         onClick={startAdd}
@@ -411,7 +413,7 @@ export default function ArtworkCatalogue() {
 
                 {!loading && !error && artworks.length > 0 && (
                     <>
-                        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                        <div className="mt-8 grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3">
                             {artworks.map((artwork, index) => (
                                 <ArtworkCard
                                     key={artwork.objectID ?? artwork._id}
@@ -494,6 +496,8 @@ export default function ArtworkCatalogue() {
                         </div>
                     </>
                 )}
+                    </main>
+                </div>
             </div>
         </section>
     );

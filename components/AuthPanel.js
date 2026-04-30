@@ -135,14 +135,14 @@ export default function AuthPanel({ currentUser, onAuthChange }) {
                 </button>
             </div>
 
-            <form onSubmit={handleSubmit} className="grid gap-3 md:grid-cols-3">
+            <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-3">
                 {mode === "signup" && (
                     <input
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Name"
                         required
-                        className="dark-control rounded-xl px-3 py-2"
+                        className="dark-control w-full rounded-xl px-3 py-2"
                     />
                 )}
 
@@ -152,7 +152,7 @@ export default function AuthPanel({ currentUser, onAuthChange }) {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Email"
                     required
-                    className="dark-control rounded-xl px-3 py-2"
+                    className="dark-control w-full rounded-xl px-3 py-2"
                 />
 
                 <input
@@ -162,13 +162,13 @@ export default function AuthPanel({ currentUser, onAuthChange }) {
                     placeholder="Password"
                     required
                     minLength={6}
-                    className="dark-control rounded-xl px-3 py-2"
+                    className="dark-control w-full rounded-xl px-3 py-2"
                 />
 
                 <button
                     type="submit"
                     disabled={loading}
-                    className="rounded-xl bg-[#cf6b46] px-4 py-2 font-semibold text-white transition hover:bg-[#b95f3d] disabled:opacity-60"
+                    className="w-full rounded-xl bg-[#cf6b46] px-4 py-2 font-semibold text-white transition hover:bg-[#b95f3d] disabled:opacity-60"
                 >
                     {loading
                         ? "Please wait..."
