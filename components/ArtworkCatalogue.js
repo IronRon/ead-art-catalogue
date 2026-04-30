@@ -15,6 +15,8 @@ export default function ArtworkCatalogue() {
     const [maxPrice, setMaxPrice] = useState("");
     const [sortBy, setSortBy] = useState("objectID");
     const [sortDir, setSortDir] = useState("asc");
+    const [pageSize, setPageSize] = useState(12);
+    const [jumpPage, setJumpPage] = useState("1");
     const [filterOptions, setFilterOptions] = useState({
         departments: [],
         classifications: [],
@@ -41,6 +43,7 @@ export default function ArtworkCatalogue() {
             const qSortBy = overrides.sortBy ?? sortBy;
             const qSortDir = overrides.sortDir ?? sortDir;
             const qPage = overrides.page ?? page;
+            const qLimit = overrides.limit ?? pageSize;
 
             const params = new URLSearchParams();
             if (qSearch) params.set("search", qSearch);
@@ -52,7 +55,7 @@ export default function ArtworkCatalogue() {
             if (qSortBy) params.set("sortBy", qSortBy);
             if (qSortDir) params.set("sortDir", qSortDir);
             params.set("page", String(qPage));
-            params.set("limit", "12");
+            params.set("limit", String(qLimit));
 
             const url = `/api/artworks?${params.toString()}`;
 
@@ -80,7 +83,7 @@ export default function ArtworkCatalogue() {
 
         return () => clearTimeout(timer);
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [page]);
+    }, [page, pageSize]);
 
     useEffect(() => {
         async function loadFilterOptions() {
@@ -108,12 +111,34 @@ export default function ArtworkCatalogue() {
     function handleSearchSubmit(e) {
         e.preventDefault();
         setPage(1);
+        setJumpPage("1");
         loadArtworks();
     }
 
     function startAdd() {
         setEditingArtwork(null);
         setShowForm(true);
+    }
+
+    function changePageSize(e) {
+        const nextLimit = Number(e.target.value);
+        setPageSize(nextLimit);
+        setPage(1);
+        setJumpPage("1");
+    }
+
+    function goToPage(nextPage) {
+        const target = Math.min(Math.max(1, nextPage), totalPages || 1);
+        setPage(target);
+        setJumpPage(String(target));
+    }
+
+    function handleJumpToPage(e) {
+        e.preventDefault();
+        const parsed = Number(jumpPage);
+        if (isNaN(parsed)) return;
+
+        goToPage(parsed);
     }
 
     function clearFilters() {
@@ -124,6 +149,7 @@ export default function ArtworkCatalogue() {
         setMinPrice("");
         setMaxPrice("");
         setPage(1);
+        setJumpPage("1");
         // Fetch cleared results immediately
         loadArtworks({
             page: 1,
@@ -294,7 +320,7 @@ export default function ArtworkCatalogue() {
 
                         <div className="mt-8 flex items-center justify-center gap-4">
                             <button
-                                onClick={() => setPage((current) => Math.max(current - 1, 1))}
+                                onClick={() => goToPage(page - 1)}
                                 disabled={page === 1}
                                 className="rounded bg-gray-900 px-4 py-2 text-white disabled:cursor-not-allowed disabled:bg-gray-400"
                             >
@@ -306,14 +332,49 @@ export default function ArtworkCatalogue() {
                             </span>
 
                             <button
-                                onClick={() =>
-                                    setPage((current) => Math.min(current + 1, totalPages))
-                                }
+                                onClick={() => goToPage(page + 1)}
                                 disabled={page === totalPages}
                                 className="rounded bg-gray-900 px-4 py-2 text-white disabled:cursor-not-allowed disabled:bg-gray-400"
                             >
                                 Next
                             </button>
+                        </div>
+
+                        <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+                            <label className="text-sm text-gray-700" htmlFor="page-size">
+                                Per page
+                            </label>
+                            <select
+                                id="page-size"
+                                value={pageSize}
+                                onChange={changePageSize}
+                                className="rounded border border-gray-300 px-2 py-1 text-gray-900"
+                            >
+                                {[10, 12, 15, 20, 50].map((size) => (
+                                    <option key={size} value={size}>{size}</option>
+                                ))}
+                            </select>
+
+                            <form onSubmit={handleJumpToPage} className="flex items-center gap-2">
+                                <label className="text-sm text-gray-700" htmlFor="jump-page">
+                                    Jump to
+                                </label>
+                                <input
+                                    id="jump-page"
+                                    type="number"
+                                    min="1"
+                                    max={totalPages}
+                                    value={jumpPage}
+                                    onChange={(e) => setJumpPage(e.target.value)}
+                                    className="w-20 rounded border border-gray-300 px-2 py-1 text-gray-900"
+                                />
+                                <button
+                                    type="submit"
+                                    className="rounded bg-gray-900 px-3 py-1 text-sm text-white"
+                                >
+                                    Go
+                                </button>
+                            </form>
                         </div>
                     </>
                 )}
