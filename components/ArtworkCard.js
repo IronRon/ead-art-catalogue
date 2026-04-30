@@ -1,8 +1,49 @@
-export default function ArtworkCard({ artwork }) {
+"use client";
+
+import { useState } from "react";
+
+export default function ArtworkCard({ artwork, onDelete }) {
   const artistText =
     artwork.artists && artwork.artists.length > 0
       ? artwork.artists.join(", ")
       : "Unknown artist";
+  const [confirming, setConfirming] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [error, setError] = useState("");
+
+  // Show inline confirmation UI instead of browser confirm().
+  function startConfirm() {
+    setConfirming(true);
+    setError("");
+  }
+
+  function cancelConfirm() {
+    setConfirming(false);
+    setError("");
+  }
+
+  async function confirmDelete() {
+    setDeleting(true);
+    setError("");
+    try {
+      const res = await fetch(`/api/artworks/${artwork.objectID}`, {
+        method: "DELETE",
+      });
+
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.message || res.statusText || "Delete failed");
+      }
+
+      // Tell parent to remove this artwork from state (no full reload).
+      if (onDelete) onDelete(artwork.objectID);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setDeleting(false);
+      setConfirming(false);
+    }
+  }
 
   return (
     <article className="overflow-hidden rounded-xl bg-white shadow">
@@ -54,6 +95,58 @@ export default function ArtworkCard({ artwork }) {
             View original MoMA record
           </a>
         )}
+
+        <div className="mt-4">
+          <button
+            onClick={startConfirm}
+            className="rounded bg-red-600 px-3 py-1 text-sm font-medium text-white hover:bg-red-500"
+          >
+            Delete
+          </button>
+
+          {/* Modal confirmation overlay */}
+          {confirming && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center">
+              <div className="absolute inset-0 bg-black/50" onClick={cancelConfirm} />
+
+              <div
+                role="dialog"
+                aria-modal="true"
+                className="relative mx-4 w-full max-w-sm rounded bg-white p-6 shadow-lg"
+              >
+                <h3 className="text-lg font-semibold text-gray-900">
+                  Delete artwork
+                </h3>
+                <p className="mt-2 text-sm text-gray-700">
+                  Are you sure you want to delete "{artwork.title}"? This
+                  action cannot be undone.
+                </p>
+
+                <div className="mt-4 flex items-center justify-end gap-2">
+                  <button
+                    onClick={cancelConfirm}
+                    disabled={deleting}
+                    className="rounded bg-gray-200 px-3 py-1 text-sm"
+                  >
+                    Cancel
+                  </button>
+
+                  <button
+                    onClick={confirmDelete}
+                    disabled={deleting}
+                    className="rounded bg-red-600 px-3 py-1 text-sm font-medium text-white hover:bg-red-500 disabled:opacity-60"
+                  >
+                    {deleting ? "Deleting..." : "Delete"}
+                  </button>
+                </div>
+
+                {error && (
+                  <p className="mt-3 text-sm text-red-600">{error}</p>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </article>
   );

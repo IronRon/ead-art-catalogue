@@ -85,7 +85,21 @@ export default function ArtworkCatalogue() {
           <>
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {artworks.map((artwork) => (
-                <ArtworkCard key={artwork._id} artwork={artwork} />
+                <ArtworkCard
+                  key={artwork.objectID ?? artwork._id}
+                  artwork={artwork}
+                  onDelete={(id) => {
+                    // Optimistically remove the item from UI
+                    setArtworks((current) =>
+                      current.filter((a) => String(a.objectID) !== String(id))
+                    );
+
+                    // Refresh the current page from server so the page is refilled
+                    // (fetches the next item if available). This is a light-weight
+                    // API call and avoids a full browser reload.
+                    loadArtworks();
+                  }}
+                />
               ))}
             </div>
 
