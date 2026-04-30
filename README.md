@@ -89,6 +89,8 @@ If you want predictable JWT tokens during local testing, set `JWT_SECRET` in you
 $env:JWT_SECRET="local_secret"; npm run dev
 ```
 
+To test with the full MoMA dataset instead of the default 200-item seed, set `ARTWORK_SEED_LIMIT=full` before starting the dev server. Restart the server after changing it so the in-memory database is recreated with the new seed size.
+
 ## Other Commands
 
 Run linting:

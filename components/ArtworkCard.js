@@ -55,6 +55,7 @@ export default function ArtworkCard({ artwork, currentUser, onPurchase, onEdit, 
                     <img
                         src={artwork.imageURL}
                         alt={artwork.title}
+                        loading="lazy"
                         className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
                 ) : (

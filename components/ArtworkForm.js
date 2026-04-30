@@ -10,6 +10,7 @@ export default function ArtworkForm({ mode, initialData, onSubmit, onCancel }) {
         medium: initialData?.medium || "",
         department: initialData?.department || "",
         classification: initialData?.classification || "",
+        price: initialData?.price !== undefined && initialData?.price !== null ? String(initialData.price) : "",
         imageURL: initialData?.imageURL || "",
         url: initialData?.url || "",
     });
@@ -39,6 +40,7 @@ export default function ArtworkForm({ mode, initialData, onSubmit, onCancel }) {
             medium: formData.medium,
             department: formData.department,
             classification: formData.classification,
+            price: formData.price === "" ? 0 : Number(formData.price),
             imageURL: formData.imageURL,
             url: formData.url,
         };
@@ -149,6 +151,22 @@ export default function ArtworkForm({ mode, initialData, onSubmit, onCancel }) {
                                 value={formData.classification}
                                 onChange={handleChange}
                                 placeholder="e.g., Modern Art"
+                                className="dark-control w-full rounded-xl px-3 py-2 outline-none transition focus:border-[#cf6b46] focus:ring-2 focus:ring-[#cf6b46]/20"
+                            />
+                        </div>
+
+                        <div>
+                            <label className="block mb-1 text-sm font-semibold text-[#d7e0e6]">
+                                Price
+                            </label>
+                            <input
+                                name="price"
+                                type="number"
+                                min="0"
+                                step="1"
+                                value={formData.price}
+                                onChange={handleChange}
+                                placeholder="e.g., 1500"
                                 className="dark-control w-full rounded-xl px-3 py-2 outline-none transition focus:border-[#cf6b46] focus:ring-2 focus:ring-[#cf6b46]/20"
                             />
                         </div>
