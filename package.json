@@ -9,6 +9,8 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "jsonwebtoken": "^9.0.3",
     "mongodb": "^7.2.0",
     "mongodb-memory-server": "^11.1.0",
     "mongoose": "^9.6.1",
