@@ -23,7 +23,7 @@ The search and filter UI lives in the catalogue page. When you submit a query or
 
 ## Architecture
 
-![Diagram](diagram.png)
+![Diagram](EAD_Diagram.png)
 
 
 ## Technology Stack
@@ -81,12 +81,12 @@ Then open:
 
 ```text
 http://localhost:3000
+```
 
 If you want predictable JWT tokens during local testing, set `JWT_SECRET` in your environment before starting the server. Example (PowerShell):
 
 ```powershell
 $env:JWT_SECRET="local_secret"; npm run dev
-```
 ```
 
 ## Other Commands
@@ -111,6 +111,7 @@ npm run start
 
 ## API Overview
 
+Artwork endpoints:
 - `GET /api/artworks` returns paginated artwork data and supports search, filters, sorting, and page size.
 - `POST /api/artworks` creates a new artwork.
 - `GET /api/artworks/:id` returns one artwork.
@@ -118,12 +119,15 @@ npm run start
 - `DELETE /api/artworks/:id` removes one artwork.
 - `GET /api/artworks/filters` returns global department, classification, and artist options.
 
-Auth & Purchases (examples):
-- `POST /api/auth/signup` — create a new user: `{ name, email, password }`.
-- `POST /api/auth/login` — login and receive an httpOnly `token` cookie.
-- `GET /api/auth/me` — returns the current user when authenticated (uses cookie).
-- `POST /api/purchases` — purchase an artwork (authenticated): `{ artworkId }`.
-- `GET /api/purchases/my` — list purchases for the current user (authenticated).
+User endpoints:
+- `POST /api/auth/signup` creates a new user with `{ name, email, password }`.
+- `POST /api/auth/login` logs a user in and sets an httpOnly `token` cookie.
+- `GET /api/auth/me` returns the current authenticated user, or `401` when no user is logged in.
+- `POST /api/auth/logout` clears the auth cookie.
+
+Purchase endpoints:
+- `POST /api/purchases` purchases an artwork for the logged-in user with `{ artworkId }`.
+- `GET /api/purchases/my` returns the logged-in user's purchase history.
 
 ## Notes
 
